@@ -1,16 +1,16 @@
-# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 ARG SQUID_IMAGE=ghcr.io/grshv/kraken-squid:7.8@sha256:94ee7cfc48ba667a455c1b210c40c197511e4958951d4e071b170d932d2a4ea8
 # Runtime base. With SQUID_IMAGE it forms the image identity compiled into the
 # binary: a revision rolls back only on the image it was applied on.
-ARG ALPINE_IMAGE=alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
-FROM node:26-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94 AS web
+ARG ALPINE_IMAGE=alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
 WORKDIR /build/web
 COPY src/web/package*.json ./
 RUN npm ci
 COPY src/web/ ./
 RUN npm run build
 
-FROM golang:1.27.3-trixie@sha256:c65ecfe613b539ac74c62a4c3b2c27e8f8a6076384c8f27e8a3c0f3be17cc385 AS build
+FROM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS build
 WORKDIR /build
 COPY src/go.mod src/go.sum ./
 RUN go mod download
